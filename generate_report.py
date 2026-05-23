@@ -759,7 +759,7 @@ section_heading(doc, 5, "ETF & Satellite Holdings — Separate Review")
 add_para(doc,
     "The following positions comprise the ETF / Mutual Fund portfolio (imported from the MF "
     "tracker screenshots) and the MOENERGY equity holding (reclassified here as a satellite / "
-    "thematic position). BANKNIFTY1 F&O position is also captured below for completeness. "
+    "thematic position). BANKNIFTY1 ETF position is also captured below for completeness. "
     "These are reviewed separately from the core equity portfolio.",
     size=10, italic=True, space_after=8)
 
@@ -875,14 +875,14 @@ stock_card(
 
 doc.add_paragraph()
 
-# ── 5C  BANKNIFTY1 F&O ────────────────────────────────────────
-add_para(doc, "5C.  BANKNIFTY1 — F&O / Derivatives Position",
+# ── 5C  BANKNIFTY1 ETF ────────────────────────────────────────
+add_para(doc, "5C.  BANKNIFTY1 — Bank Nifty ETF Position",
          bold=True, size=11, color=DARK_BLUE, space_after=4)
 
 bn_tbl = doc.add_table(rows=2, cols=6)
 bn_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
 bn_headers = ["Instrument", "Type / Qty", "Buy Price", "LTP", "Market Value", "P&L"]
-bn_vals    = ["BANKNIFTY1", "P: 800  |  Lot: 800", "56.95", "56.35", "₹91,113.90", "▼ -₹953.90"]
+bn_vals    = ["BANKNIFTY1", "ETF  |  Qty: 800", "56.95", "56.35", "₹91,113.90", "▼ -₹953.90"]
 for ci, h in enumerate(bn_headers):
     hc = bn_tbl.cell(0, ci)
     set_cell_bg(hc, DARK_BLUE)
@@ -891,7 +891,7 @@ for ci, h in enumerate(bn_headers):
     hr.bold = True; hr.font.size = Pt(9); hr.font.color.rgb = WHITE
 for ci, v in enumerate(bn_vals):
     vc = bn_tbl.cell(1, ci)
-    set_cell_bg(vc, AMBER_LIGHT)
+    set_cell_bg(vc, LIGHT_BLUE)
     vp = vc.paragraphs[0]; vp.alignment = WD_ALIGN_PARAGRAPH.CENTER
     vr = vp.add_run(v)
     vr.font.size = Pt(9)
@@ -899,13 +899,13 @@ for ci, v in enumerate(bn_vals):
 
 doc.add_paragraph()
 note = doc.add_paragraph()
-add_run(note, "⚠️  Advisory Note — BANKNIFTY1: ", bold=True, size=9.5, color=AMBER)
+add_run(note, "ℹ️  Advisory Note — BANKNIFTY1: ", bold=True, size=9.5, color=MID_BLUE)
 add_run(note,
-    "This is an options/futures position (premium ₹56.95, LTP ₹56.35, unrealized -₹953.90). "
-    "F&O positions are time-sensitive and outside the scope of a long-term trailing SL framework. "
-    "Manage this position per your intraday/positional trading rules. Do NOT apply equity SL "
-    "logic to F&O premium decay. If this is a hedge against the Kotak Nifty Bank ETF, review "
-    "hedge ratio and expiry alignment.",
+    "This is a Bank Nifty ETF position (avg buy ₹56.95, LTP ₹56.35, unrealized -₹953.90). "
+    "Apply a standard trailing SL of 10% from the recent high — same treatment as the Kotak "
+    "Nifty Bank ETF held in the main portfolio. Both positions give broad banking sector "
+    "exposure; monitor for overlap and review if combined banking ETF weight is intentional. "
+    "Trailing SL: 10% from recent high. Exit on SL if banking sector macro deteriorates.",
     size=9.5, color=GREY_DARK)
 
 doc.add_page_break()
@@ -930,8 +930,8 @@ etf_sl_data = [
      "Hold. Solar + EV silver demand. ₹14,210 realized gain locked."),
     ("MOENERGY (Equity)",          "3.1%",  "+0.25%",  "Trailing SL", "15% from high",
      "Monitor. No clear catalyst. Switch to NTPC/JSW Energy if SL fires."),
-    ("BANKNIFTY1 (F&O)",           "—",     "-₹953",   "F&O Rules",   "Per expiry/position rules",
-     "Not applicable to equity SL framework. Manage as F&O position."),
+    ("BANKNIFTY1 (ETF)",           "—",     "-₹953",   "Trailing SL", "10% from high",
+     "Bank Nifty ETF. Hold with 10% trailing SL — same treatment as Kotak Bank ETF. Monitor banking sector overlap."),
 ]
 
 etf_sl_tbl = doc.add_table(rows=len(etf_sl_data)+1, cols=6)
